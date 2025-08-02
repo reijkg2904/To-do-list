@@ -1,0 +1,152 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: #dac8d6;
+    color: #feffeb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.todo_app {
+    width: 100%;
+    max-width: 500px;
+    background: #222222;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.todo_app h1 {
+    text-align: left;
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+.todo_input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 70%;
+    border:#f8b8ea 1px solid;
+    border-radius: 3px;
+    background: #feffeb;
+    padding: 10px;
+}
+
+#addTaskButton {
+    background: #f8b8ea;
+    font-size: 20px;
+    color: #222222;
+    border: none;
+    padding: 7px;
+    border-radius: 5px;
+}
+
+ul li {
+    list-style: none;
+    font-size: 23px;
+    position: relative;
+    padding: 10px 30px 10px 55px;
+    user-select: none;
+    cursor: pointer;
+}
+
+ul li::before {
+    content: "";
+    height: 23px;
+    width: 23px;
+    background-image: url(/images/unticked_box.png);
+    position: absolute;
+    background-size: cover;
+    background-position: center;
+    top: 12px;
+    left: 15px;
+}
+
+ul li.ticked {
+    text-decoration: line-through;
+    color: #888888;
+}
+
+ul li.ticked::before {
+    background-image: url(/images/ticked_box.png);
+    width: 25px;
+}
+
+/* CLEAR ALL TASK BUTTON*/
+
+.clearContainer {
+    display: flex;
+    justify-content: center;
+}
+
+#clearTasksButton {
+    background: #f8b8ea;
+    font-size: 20px;
+    color: #222222;
+    border: none;
+    padding: 7px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+
+
+/* ----------- MOBILE STYLES ----------- */
+@media (max-width: 600px) {
+    .todo_app {
+        max-width: 80%;
+        padding: 15px;
+        min-height:auto;
+    }
+
+    .todo_app h1 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .todo_input {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    input {
+        width: 80%;
+        font-size: 16px;
+    }
+
+    #addTaskButton {
+        width: 40%;
+        font-size: 18px;
+        padding: 10px;
+    }
+
+    ul li {
+        font-size: 18px;
+        padding: 10px 20px 10px 45px;
+    }
+
+    ul li::before {
+        top: 10px;
+        left: 10px;
+    }
+
+    #clearTasksButton {
+        width: 40%;
+        font-size: 18px;
+        padding: 10px;
+    }
+}
